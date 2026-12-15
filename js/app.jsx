@@ -8137,7 +8137,7 @@ function App() {
                                                 <span className="text-2xl md:text-3xl drop-shadow-sm">🔥</span> מלכות הרצף
                                             </h3>
                                             <div className="text-[11px] text-rose-800 font-bold bg-rose-50/90 border border-rose-200 rounded-xl px-3 py-1.5 inline-flex items-center gap-1.5 mt-2 leading-snug">
-                                                <span>✨</span> רצף ימים פעילים (למעקב בלבד)
+                                                <span>✨</span> רצף משימות פעיל (למעקב בלבד)
                                             </div>
                                         </div>
                                         <div className="space-y-3 relative z-10 flex-1">
