@@ -8010,18 +8010,19 @@ function App() {
                                     </button>
                                 </div>
                                 
-                                <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 mb-8">
-                                    <div className="bg-white rounded-3xl p-6 md:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-stone-100 relative overflow-hidden">
-                                        <div className="absolute top-0 right-0 w-40 h-40 bg-amber-50 rounded-bl-full -mr-16 -mt-16 pointer-events-none"></div>
-                                        <div className="relative z-10 mb-6">
-                                            <h3 className="font-black text-2xl text-stone-800 flex items-center gap-3">
-                                                <span className="text-3xl drop-shadow-sm">🏆</span> טבלת אלופות שבועית
+                                <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-8 items-start">
+                                    {/* 1. Rightmost (RTL): Weekly Points */}
+                                    <div className="bg-white rounded-3xl p-5 md:p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-stone-100 relative overflow-hidden min-w-0">
+                                        <div className="absolute top-0 right-0 w-36 h-36 bg-amber-50 rounded-bl-full -mr-14 -mt-14 pointer-events-none"></div>
+                                        <div className="relative z-10 mb-5">
+                                            <h3 className="font-black text-xl text-stone-800 flex items-center gap-2.5">
+                                                <span className="text-2xl drop-shadow-sm">🏆</span> טבלת אלופות שבועית
                                             </h3>
-                                            <div className="text-xs text-amber-800 font-bold bg-amber-50/90 border border-amber-200 rounded-xl px-3 py-1.5 inline-flex items-center gap-1.5 mt-2">
+                                            <div className="text-[11px] text-amber-800 font-bold bg-amber-50/90 border border-amber-200 rounded-xl px-2.5 py-1.5 inline-flex items-center gap-1.5 mt-2 leading-snug">
                                                 <span>⏳</span> במוצ״ש ב-22:00 מוכתרת אלופת השבוע 👑 וב-00:00 מתאפסות הנקודות לשבוע חדש
                                             </div>
                                         </div>
-                                        <div className="space-y-4 relative z-10">
+                                        <div className="space-y-3 relative z-10">
                                             {sortedByPoints.map((u, i) => {
                                                 const points = u.weeklyPoints || 0;
                                                 const topPoints = Math.max(sortedByPoints[0]?.weeklyPoints || 1, 1);
@@ -8035,40 +8036,38 @@ function App() {
                                                 }
                                                 
                                                 return (
-                                                <div key={u.isMe ? 'me' : u.username} className={`relative flex flex-col p-5 rounded-2xl border transition-all ${u.isMe ? 'bg-purple-50/40 border-purple-200 shadow-sm' : 'bg-stone-50 border-stone-200 hover:border-stone-300'}`}>
-                                                    <div className="flex flex-wrap sm:flex-nowrap items-center justify-between mb-4 gap-3">
-                                                        <div className="flex items-center gap-4">
-                                                            <div className="text-3xl font-black w-10 text-center flex justify-center items-center drop-shadow-sm shrink-0">
+                                                <div key={u.isMe ? 'me' : u.username} className={`relative flex flex-col p-3.5 sm:p-4 rounded-2xl border transition-all ${u.isMe ? 'bg-purple-50/40 border-purple-200 shadow-sm' : 'bg-stone-50 border-stone-200 hover:border-stone-300'}`}>
+                                                    <div className="flex items-center justify-between mb-3 gap-2 min-w-0">
+                                                        <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                                                            <div className="text-2xl font-black w-7 text-center flex justify-center items-center drop-shadow-sm shrink-0">
                                                                 {i===0 ? '🥇' : i===1 ? '🥈' : '🥉'}
                                                             </div>
-                                                            <div className="flex items-center gap-3">
-                                                                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-100 to-rose-100 flex items-center justify-center text-lg font-black text-purple-700 shadow-inner border-2 border-white shrink-0">
-                                                                    {(u.name || 'א').charAt(0)}
+                                                            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-100 to-rose-100 flex items-center justify-center text-base font-black text-purple-700 shadow-inner border-2 border-white shrink-0">
+                                                                {(u.name || 'א').charAt(0)}
+                                                            </div>
+                                                            <div className="min-w-0 flex-1">
+                                                                <div className={`font-bold text-sm sm:text-base flex items-center gap-1.5 flex-wrap min-w-0 ${u.isMe ? 'text-purple-800' : 'text-stone-800'}`}>
+                                                                    <span className="truncate">{u.name}</span>
+                                                                    {u.isMe && <span className="text-[10px] bg-purple-600 text-white px-1.5 py-0.5 rounded-full font-bold shadow-sm shrink-0">אני</span>}
+                                                                    {champCount > 0 && (
+                                                                        <span className="text-[10px] bg-amber-100 text-amber-900 border border-amber-300 px-1.5 py-0.5 rounded-full font-black flex items-center gap-0.5 shadow-xs shrink-0" title={`אלופת השבוע ${champCount} פעמים`}>
+                                                                            👑 {champCount > 1 ? `x${champCount}` : ''}
+                                                                        </span>
+                                                                    )}
                                                                 </div>
-                                                                <div>
-                                                                    <div className={`font-bold text-base md:text-lg flex items-center gap-2 flex-wrap ${u.isMe ? 'text-purple-800' : 'text-stone-800'}`}>
-                                                                        <span>{u.name}</span>
-                                                                        {u.isMe && <span className="text-[10px] bg-purple-600 text-white px-2 py-0.5 rounded-full font-bold shadow-sm">אני</span>}
-                                                                        {champCount > 0 && (
-                                                                            <span className="text-[11px] bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded-full font-black flex items-center gap-1 shadow-xs" title={`אלופת השבוע ${champCount} פעמים`}>
-                                                                                👑 {champCount > 1 ? `x${champCount}` : ''}
-                                                                            </span>
-                                                                        )}
-                                                                    </div>
-                                                                    <div className="text-xs text-stone-400 font-medium mt-0.5" dir="ltr">@{u.isMe ? globalState.activeUser : (u.username || 'user')}</div>
-                                                                </div>
+                                                                <div className="text-[11px] text-stone-400 font-medium mt-0.5 truncate" dir="ltr">@{u.isMe ? globalState.activeUser : (u.username || 'user')}</div>
                                                             </div>
                                                         </div>
-                                                        <div className="font-black text-xl bg-white px-5 py-2 rounded-xl shadow-sm border border-stone-100 flex items-center gap-1.5 shrink-0" dir="ltr">
-                                                            {points} <span className="text-xs text-stone-400 font-bold">השבוע</span>
+                                                        <div className="font-black text-base sm:text-lg bg-white px-3 py-1.5 rounded-xl shadow-sm border border-stone-100 flex items-center gap-1 shrink-0 whitespace-nowrap" dir="ltr">
+                                                            {points} <span className="text-[11px] text-stone-400 font-bold">השבוע</span>
                                                         </div>
                                                     </div>
-                                                    <div className="w-full bg-stone-200/80 rounded-full h-3 mb-1.5 relative overflow-hidden shadow-inner">
+                                                    <div className="w-full bg-stone-200/80 rounded-full h-2.5 mb-1 relative overflow-hidden shadow-inner">
                                                         <div className={`h-full rounded-full transition-all duration-1000 ease-out ${u.isMe ? 'bg-purple-500' : i === 0 ? 'bg-amber-400' : 'bg-stone-400'}`} style={{ width: `${progressPct}%` }}></div>
                                                     </div>
                                                     {i > 0 && gap > 0 && (
-                                                        <div className="text-xs text-stone-500 font-bold mt-1">
-                                                            רחוקה ב-<span className="text-stone-800 px-1">{gap}</span> נקודות מהמקום הראשון
+                                                        <div className="text-[11px] text-stone-500 font-bold mt-1">
+                                                            רחוקה ב-<span className="text-stone-800 px-0.5">{gap}</span> נקודות מהמקום הראשון
                                                         </div>
                                                     )}
                                                 </div>
@@ -8077,59 +8076,18 @@ function App() {
                                         </div>
                                     </div>
 
-
-                                    <div className="bg-white rounded-3xl p-6 md:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-stone-100 relative overflow-hidden">
-                                        <div className="absolute top-0 right-0 w-40 h-40 bg-rose-50 rounded-bl-full -mr-16 -mt-16 pointer-events-none"></div>
-                                        <h3 className="font-black text-2xl text-stone-800 mb-6 flex items-center gap-3 relative z-10">
-                                            <span className="text-3xl drop-shadow-sm">🔥</span> מלכות הרצף
-                                        </h3>
-                                        <div className="space-y-4 relative z-10">
-                                            {sortedByStreak.map((u, i) => {
-                                                const streak = u.taskStreak || 0;
-                                                const topStreak = Math.max(sortedByStreak[0]?.taskStreak || 1, 1);
-                                                const progressPct = Math.max(2, (streak / topStreak) * 100);
-
-
-                                                return (
-                                                <div key={u.isMe ? 'me' : u.username} className={`relative flex flex-col p-5 rounded-2xl border transition-all ${u.isMe ? 'bg-rose-50/40 border-rose-200 shadow-sm' : 'bg-stone-50 border-stone-200 hover:border-stone-300'}`}>
-                                                    <div className="flex flex-wrap sm:flex-nowrap items-center justify-between mb-4 gap-3">
-                                                        <div className="flex items-center gap-4">
-                                                            <div className="text-3xl font-black w-10 text-center flex justify-center items-center drop-shadow-sm shrink-0">
-                                                                {i===0 ? '👑' : i===1 ? '🥈' : '🥉'}
-                                                            </div>
-                                                            <div className="flex items-center gap-3">
-                                                                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-rose-100 to-orange-100 flex items-center justify-center text-lg font-black text-rose-700 shadow-inner border-2 border-white shrink-0">
-                                                                    {(u.name || 'א').charAt(0)}
-                                                                </div>
-                                                                <div className={`font-bold text-base md:text-lg flex items-center gap-2 ${u.isMe ? 'text-rose-800' : 'text-stone-800'}`}>
-                                                                    {u.name} {u.isMe && <span className="text-[10px] bg-rose-500 text-white px-2 py-0.5 rounded-full font-bold shadow-sm">אני</span>}
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div className="font-black text-xl text-rose-600 bg-white px-5 py-2 rounded-xl shadow-sm border border-stone-100 flex items-center gap-1.5 shrink-0" dir="ltr">
-                                                            {streak} <span className="text-xl drop-shadow-sm">🔥</span>
-                                                        </div>
-                                                    </div>
-                                                    <div className="w-full bg-stone-200/80 rounded-full h-3 relative overflow-hidden shadow-inner">
-                                                        <div className={`h-full rounded-full transition-all duration-1000 ease-out ${u.isMe ? 'bg-rose-500' : i === 0 ? 'bg-gradient-to-r from-rose-400 to-orange-400' : 'bg-stone-400'}`} style={{ width: `${progressPct}%` }}></div>
-                                                    </div>
-                                                </div>
-                                            )})}
-                                            {sortedByStreak.length === 0 && <div className="text-center py-6 text-stone-400 font-medium">אין משתמשים בטבלה עדיין.</div>}
-                                        </div>
-                                    </div>
-
-                                    <div className="bg-white rounded-3xl p-6 md:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-stone-100 relative overflow-hidden">
-                                        <div className="absolute top-0 right-0 w-40 h-40 bg-indigo-50 rounded-bl-full -mr-16 -mt-16 pointer-events-none"></div>
-                                        <div className="relative z-10 mb-6">
-                                            <h3 className="font-black text-2xl text-stone-800 flex items-center gap-3">
-                                                <span className="text-3xl drop-shadow-sm">⏳</span> שעות למידה השבוע
+                                    {/* 2. Middle (RTL): Weekly Study Hours */}
+                                    <div className="bg-white rounded-3xl p-5 md:p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-stone-100 relative overflow-hidden min-w-0">
+                                        <div className="absolute top-0 right-0 w-36 h-36 bg-indigo-50 rounded-bl-full -mr-14 -mt-14 pointer-events-none"></div>
+                                        <div className="relative z-10 mb-5">
+                                            <h3 className="font-black text-xl text-stone-800 flex items-center gap-2.5">
+                                                <span className="text-2xl drop-shadow-sm">⏳</span> שעות למידה השבוע
                                             </h3>
-                                            <div className="text-xs text-indigo-800 font-bold bg-indigo-50/90 border border-indigo-200 rounded-xl px-3 py-1.5 inline-flex items-center gap-1.5 mt-2">
+                                            <div className="text-[11px] text-indigo-800 font-bold bg-indigo-50/90 border border-indigo-200 rounded-xl px-2.5 py-1.5 inline-flex items-center gap-1.5 mt-2 leading-snug">
                                                 <span>🔄</span> מתאפס במוצ״ש ב-00:00 לשבוע חדש (למעקב בלבד)
                                             </div>
                                         </div>
-                                        <div className="space-y-4 relative z-10">
+                                        <div className="space-y-3 relative z-10">
                                             {sortedByHours.map((u, i) => {
                                                 const hours = u.weeklyStudyHours || 0;
                                                 const topHours = Math.max(sortedByHours[0]?.weeklyStudyHours || 1, 1);
@@ -8137,30 +8095,28 @@ function App() {
                                                 const hoursLabel = typeof formatStudyHoursHe === 'function' ? formatStudyHoursHe(hours) : `${hours} שע׳`;
 
                                                 return (
-                                                <div key={u.isMe ? 'me' : u.username} className={`relative flex flex-col p-5 rounded-2xl border transition-all ${u.isMe ? 'bg-indigo-50/40 border-indigo-200 shadow-sm' : 'bg-stone-50 border-stone-200 hover:border-stone-300'}`}>
-                                                    <div className="flex flex-wrap sm:flex-nowrap items-center justify-between mb-4 gap-3">
-                                                        <div className="flex items-center gap-4">
-                                                            <div className="text-3xl font-black w-10 text-center flex justify-center items-center drop-shadow-sm shrink-0">
+                                                <div key={u.isMe ? 'me' : u.username} className={`relative flex flex-col p-3.5 sm:p-4 rounded-2xl border transition-all ${u.isMe ? 'bg-indigo-50/40 border-indigo-200 shadow-sm' : 'bg-stone-50 border-stone-200 hover:border-stone-300'}`}>
+                                                    <div className="flex items-center justify-between mb-3 gap-2 min-w-0">
+                                                        <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                                                            <div className="text-2xl font-black w-7 text-center flex justify-center items-center drop-shadow-sm shrink-0">
                                                                 {i===0 ? '🥇' : i===1 ? '🥈' : '🥉'}
                                                             </div>
-                                                            <div className="flex items-center gap-3">
-                                                                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-100 to-sky-100 flex items-center justify-center text-lg font-black text-indigo-700 shadow-inner border-2 border-white shrink-0">
-                                                                    {(u.name || 'א').charAt(0)}
+                                                            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-100 to-sky-100 flex items-center justify-center text-base font-black text-indigo-700 shadow-inner border-2 border-white shrink-0">
+                                                                {(u.name || 'א').charAt(0)}
+                                                            </div>
+                                                            <div className="min-w-0 flex-1">
+                                                                <div className={`font-bold text-sm sm:text-base flex items-center gap-1.5 flex-wrap min-w-0 ${u.isMe ? 'text-indigo-800' : 'text-stone-800'}`}>
+                                                                    <span className="truncate">{u.name}</span>
+                                                                    {u.isMe && <span className="text-[10px] bg-indigo-600 text-white px-1.5 py-0.5 rounded-full font-bold shadow-sm shrink-0">אני</span>}
                                                                 </div>
-                                                                <div>
-                                                                    <div className={`font-bold text-base md:text-lg flex items-center gap-2 flex-wrap ${u.isMe ? 'text-indigo-800' : 'text-stone-800'}`}>
-                                                                        <span>{u.name}</span>
-                                                                        {u.isMe && <span className="text-[10px] bg-indigo-600 text-white px-2 py-0.5 rounded-full font-bold shadow-sm">אני</span>}
-                                                                    </div>
-                                                                    <div className="text-xs text-stone-400 font-medium mt-0.5" dir="ltr">@{u.isMe ? globalState.activeUser : (u.username || 'user')}</div>
-                                                                </div>
+                                                                <div className="text-[11px] text-stone-400 font-medium mt-0.5 truncate" dir="ltr">@{u.isMe ? globalState.activeUser : (u.username || 'user')}</div>
                                                             </div>
                                                         </div>
-                                                        <div className="font-black text-lg text-indigo-600 bg-white px-4 py-2 rounded-xl shadow-sm border border-stone-100 flex items-center gap-1.5 shrink-0" dir="rtl">
+                                                        <div className="font-black text-sm sm:text-base text-indigo-600 bg-white px-3 py-1.5 rounded-xl shadow-sm border border-stone-100 flex items-center gap-1 shrink-0 whitespace-nowrap" dir="rtl">
                                                             {hoursLabel}
                                                         </div>
                                                     </div>
-                                                    <div className="w-full bg-stone-200/80 rounded-full h-3 relative overflow-hidden shadow-inner">
+                                                    <div className="w-full bg-stone-200/80 rounded-full h-2.5 relative overflow-hidden shadow-inner">
                                                         <div className={`h-full rounded-full transition-all duration-1000 ease-out ${u.isMe ? 'bg-indigo-500' : i === 0 ? 'bg-gradient-to-r from-indigo-400 to-sky-400' : 'bg-stone-400'}`} style={{ width: `${progressPct}%` }}></div>
                                                     </div>
                                                 </div>
@@ -8168,8 +8124,51 @@ function App() {
                                             {sortedByHours.length === 0 && <div className="text-center py-6 text-stone-400 font-medium">אין משתמשים בטבלה עדיין.</div>}
                                         </div>
                                     </div>
-                                </div>
 
+                                    {/* 3. Leftmost (RTL): Streak Queens */}
+                                    <div className="bg-white rounded-3xl p-5 md:p-6 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-stone-100 relative overflow-hidden min-w-0">
+                                        <div className="absolute top-0 right-0 w-36 h-36 bg-rose-50 rounded-bl-full -mr-14 -mt-14 pointer-events-none"></div>
+                                        <div className="relative z-10 mb-5">
+                                            <h3 className="font-black text-xl text-stone-800 flex items-center gap-2.5">
+                                                <span className="text-2xl drop-shadow-sm">🔥</span> מלכות הרצף
+                                            </h3>
+                                        </div>
+                                        <div className="space-y-3 relative z-10">
+                                            {sortedByStreak.map((u, i) => {
+                                                const streak = u.taskStreak || 0;
+                                                const topStreak = Math.max(sortedByStreak[0]?.taskStreak || 1, 1);
+                                                const progressPct = Math.max(2, (streak / topStreak) * 100);
+
+                                                return (
+                                                <div key={u.isMe ? 'me' : u.username} className={`relative flex flex-col p-3.5 sm:p-4 rounded-2xl border transition-all ${u.isMe ? 'bg-rose-50/40 border-rose-200 shadow-sm' : 'bg-stone-50 border-stone-200 hover:border-stone-300'}`}>
+                                                    <div className="flex items-center justify-between mb-3 gap-2 min-w-0">
+                                                        <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                                                            <div className="text-2xl font-black w-7 text-center flex justify-center items-center drop-shadow-sm shrink-0">
+                                                                {i===0 ? '👑' : i===1 ? '🥈' : '🥉'}
+                                                            </div>
+                                                            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-rose-100 to-orange-100 flex items-center justify-center text-base font-black text-rose-700 shadow-inner border-2 border-white shrink-0">
+                                                                {(u.name || 'א').charAt(0)}
+                                                            </div>
+                                                            <div className="min-w-0 flex-1">
+                                                                <div className={`font-bold text-sm sm:text-base flex items-center gap-1.5 flex-wrap min-w-0 ${u.isMe ? 'text-rose-800' : 'text-stone-800'}`}>
+                                                                    <span className="truncate">{u.name}</span>
+                                                                    {u.isMe && <span className="text-[10px] bg-rose-500 text-white px-1.5 py-0.5 rounded-full font-bold shadow-sm shrink-0">אני</span>}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div className="font-black text-base sm:text-lg text-rose-600 bg-white px-3 py-1.5 rounded-xl shadow-sm border border-stone-100 flex items-center gap-1 shrink-0 whitespace-nowrap" dir="ltr">
+                                                            {streak} <span className="text-base drop-shadow-sm">🔥</span>
+                                                        </div>
+                                                    </div>
+                                                    <div className="w-full bg-stone-200/80 rounded-full h-2.5 relative overflow-hidden shadow-inner">
+                                                        <div className={`h-full rounded-full transition-all duration-1000 ease-out ${u.isMe ? 'bg-rose-500' : i === 0 ? 'bg-gradient-to-r from-rose-400 to-orange-400' : 'bg-stone-400'}`} style={{ width: `${progressPct}%` }}></div>
+                                                    </div>
+                                                </div>
+                                            )})}
+                                            {sortedByStreak.length === 0 && <div className="text-center py-6 text-stone-400 font-medium">אין משתמשים בטבלה עדיין.</div>}
+                                        </div>
+                                    </div>
+                                </div>
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                                     {activeUserData.friends.map(friend => {
