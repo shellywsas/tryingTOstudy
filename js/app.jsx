@@ -7986,7 +7986,8 @@ function App() {
                                 ...Array.from(uniqueFriendsMap.values())
                             ].map(u => {
                                 const pts = typeof getEffectiveWeeklyPoints === 'function' ? getEffectiveWeeklyPoints(u) : (u?.weeklyPoints || 0);
-                                return { ...u, weeklyPoints: pts };
+                                const studyHrs = typeof getEffectiveWeeklyStudyHours === 'function' ? getEffectiveWeeklyStudyHours(u) : 0;
+                                return { ...u, weeklyPoints: pts, weeklyStudyHours: studyHrs };
                             });
                             
                             const topUserPoints = Math.max(...allUsers.map(u => u?.weeklyPoints || 0), 0);
@@ -7994,6 +7995,7 @@ function App() {
                             // חיתוך למקומות ראשון, שני ושלישי בלבד (Top 3) לפי נקודות שבועיות
                             const sortedByPoints = [...allUsers].sort((a,b) => (b.weeklyPoints || 0) - (a.weeklyPoints || 0)).slice(0, 3);
                             const sortedByStreak = [...allUsers].sort((a,b) => (b.taskStreak || 0) - (a.taskStreak || 0)).slice(0, 3);
+                            const sortedByHours = [...allUsers].sort((a,b) => (b.weeklyStudyHours || 0) - (a.weeklyStudyHours || 0)).slice(0, 3);
 
 
                             return (
@@ -8008,7 +8010,7 @@ function App() {
                                     </button>
                                 </div>
                                 
-                                <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-8">
+                                <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 mb-8">
                                     <div className="bg-white rounded-3xl p-6 md:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-stone-100 relative overflow-hidden">
                                         <div className="absolute top-0 right-0 w-40 h-40 bg-amber-50 rounded-bl-full -mr-16 -mt-16 pointer-events-none"></div>
                                         <div className="relative z-10 mb-6">
@@ -8114,6 +8116,56 @@ function App() {
                                                 </div>
                                             )})}
                                             {sortedByStreak.length === 0 && <div className="text-center py-6 text-stone-400 font-medium">אין משתמשים בטבלה עדיין.</div>}
+                                        </div>
+                                    </div>
+
+                                    <div className="bg-white rounded-3xl p-6 md:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-stone-100 relative overflow-hidden">
+                                        <div className="absolute top-0 right-0 w-40 h-40 bg-indigo-50 rounded-bl-full -mr-16 -mt-16 pointer-events-none"></div>
+                                        <div className="relative z-10 mb-6">
+                                            <h3 className="font-black text-2xl text-stone-800 flex items-center gap-3">
+                                                <span className="text-3xl drop-shadow-sm">⏳</span> שעות למידה השבוע
+                                            </h3>
+                                            <div className="text-xs text-indigo-800 font-bold bg-indigo-50/90 border border-indigo-200 rounded-xl px-3 py-1.5 inline-flex items-center gap-1.5 mt-2">
+                                                <span>🔄</span> מתאפס במוצ״ש ב-00:00 לשבוע חדש (למעקב בלבד)
+                                            </div>
+                                        </div>
+                                        <div className="space-y-4 relative z-10">
+                                            {sortedByHours.map((u, i) => {
+                                                const hours = u.weeklyStudyHours || 0;
+                                                const topHours = Math.max(sortedByHours[0]?.weeklyStudyHours || 1, 1);
+                                                const progressPct = hours > 0 ? Math.max(4, (hours / topHours) * 100) : 2;
+                                                const hoursLabel = typeof formatStudyHoursHe === 'function' ? formatStudyHoursHe(hours) : `${hours} שע׳`;
+
+                                                return (
+                                                <div key={u.isMe ? 'me' : u.username} className={`relative flex flex-col p-5 rounded-2xl border transition-all ${u.isMe ? 'bg-indigo-50/40 border-indigo-200 shadow-sm' : 'bg-stone-50 border-stone-200 hover:border-stone-300'}`}>
+                                                    <div className="flex flex-wrap sm:flex-nowrap items-center justify-between mb-4 gap-3">
+                                                        <div className="flex items-center gap-4">
+                                                            <div className="text-3xl font-black w-10 text-center flex justify-center items-center drop-shadow-sm shrink-0">
+                                                                {i===0 ? '🥇' : i===1 ? '🥈' : '🥉'}
+                                                            </div>
+                                                            <div className="flex items-center gap-3">
+                                                                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-100 to-sky-100 flex items-center justify-center text-lg font-black text-indigo-700 shadow-inner border-2 border-white shrink-0">
+                                                                    {(u.name || 'א').charAt(0)}
+                                                                </div>
+                                                                <div>
+                                                                    <div className={`font-bold text-base md:text-lg flex items-center gap-2 flex-wrap ${u.isMe ? 'text-indigo-800' : 'text-stone-800'}`}>
+                                                                        <span>{u.name}</span>
+                                                                        {u.isMe && <span className="text-[10px] bg-indigo-600 text-white px-2 py-0.5 rounded-full font-bold shadow-sm">אני</span>}
+                                                                    </div>
+                                                                    <div className="text-xs text-stone-400 font-medium mt-0.5" dir="ltr">@{u.isMe ? globalState.activeUser : (u.username || 'user')}</div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div className="font-black text-lg text-indigo-600 bg-white px-4 py-2 rounded-xl shadow-sm border border-stone-100 flex items-center gap-1.5 shrink-0" dir="rtl">
+                                                            {hoursLabel}
+                                                        </div>
+                                                    </div>
+                                                    <div className="w-full bg-stone-200/80 rounded-full h-3 relative overflow-hidden shadow-inner">
+                                                        <div className={`h-full rounded-full transition-all duration-1000 ease-out ${u.isMe ? 'bg-indigo-500' : i === 0 ? 'bg-gradient-to-r from-indigo-400 to-sky-400' : 'bg-stone-400'}`} style={{ width: `${progressPct}%` }}></div>
+                                                    </div>
+                                                </div>
+                                            )})}
+                                            {sortedByHours.length === 0 && <div className="text-center py-6 text-stone-400 font-medium">אין משתמשים בטבלה עדיין.</div>}
                                         </div>
                                     </div>
                                 </div>
